@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/icon.png" type="image/x-icon">
+    <title>Cursos - Preto e Dourado</title>
+
+    <style>
+        /* Importando uma fonte para um visual mais elegante (Opcional) */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            --cor-fundo: #121212; /* Preto */
+            --cor-cartao: #1E1E1E; /* Preto um pouco mais claro */
+            --cor-dourado-brilhante: #FFD700; /* Dourado para títulos */
+            --cor-dourado-escuro: #DAA520; /* Dourado para bordas e detalhes */
+            --cor-texto: #E0E0E0; /* Cinza claro para texto principal */
+            --cor-texto-secundario: #a0a0a0; /* Cinza para texto secundário */
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Cabeçalho e Rodapé */
+        header, footer {
+            background-color: #000000;
+            color: var(--cor-dourado-brilhante);
+            text-align: center;
+            padding: 25px 15px;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.4);
+        }
+
+        header h1#titulo {
+            margin: 0;
+            font-size: 2.2em;
+        }
+
+        header h2 {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+            color: var(--cor-texto);
+            font-weight: 400;
+        }
+
+        footer h2 {
+            margin: 0;
+            font-size: 1em;
+            font-weight: 400;
+            color: var(--cor-texto-secundario);
+        }
+
+        /* Container principal para os cartões */
+        .tudo {
+            display: flex;
+            justify-content: center;
+            align-items: stretch; /* Faz os cartões terem a mesma altura */
+            flex-wrap: wrap; /* Permite que os itens quebrem para a linha de baixo em telas menores */
+            gap: 40px; /* Espaçamento entre os cartões */
+            padding: 50px 20px;
+        }
+
+        /* Estilo dos cartões de curso (.info e .ds) */
+        .info, .ds {
+            background-color: var(--cor-cartao);
+            border: 2px solid var(--cor-dourado-escuro);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info:hover, .ds:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(218, 165, 32, 0.2);
+        }
+
+        .info img, .ds img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 50%; /* Imagem circular */
+            border: 3px solid var(--cor-dourado-escuro);
+            margin-bottom: 20px;
+        }
+
+        .info h1, .ds h1 {
+            color: var(--cor-dourado-brilhante);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .info h3, .ds h3 {
+            color: var(--cor-texto-secundario);
+            font-size: 1em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--cor-dourado-escuro), transparent);
+            margin: 20px 0;
+        }
+
+        /* Estilos do Plugin VLibras para não conflitar */
+        div[vw] {
+            /* Você pode adicionar estilos específicos para o botão do VLibras aqui se necessário */
+        }
+    </style>
+</head>
+<body>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    
+    <header>
+        <h1 id="titulo">Cursos Técnicos - Etec Darcy Pereira de Moraes</h1>
+        <h2>Itapetininga/SP</h2>
+    </header>
+
+    <div class="tudo">
+        <div class="info">
+            <img src="Loading image.jpeg" alt="Ícone do curso de Informática para Internet">
+            <h1>Curso de Informática para Internet</h1>
+            <hr>
+            <h3>O técnico em Informática para Internet cria e mantém sites e aplicativos web, integrando design, banco de dados e programação para a internet.</h3>
+        </div>
+
+        <div class="ds">
+            <img src="jpeg.jfif" alt="Ícone do curso de Desenvolvimento de Sistemas">
+            <h1>Curso de Desenvolvimento de Sistemas</h1>
+            <hr>
+            <h3>O técnico em Desenvolvimento de Sistemas projeta, codifica e implementa sistemas computacionais, solucionando problemas e automatizando processos em diversas áreas.</h3>
+        </div>
+    </div>
+
+    <footer>
+        <h2>© 2025 Etec Darcy Pereira de Moraes</h2>
+    </footer>
+    
+</body>
+</html>
